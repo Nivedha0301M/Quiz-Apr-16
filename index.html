@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MCQ Quiz</title>
+<style>
+body { font-family: Arial; padding: 20px; background:#f5f5f5;}
+.question { background:#fff; padding:15px; margin-bottom:15px; border-radius:10px;}
+.option { display:block; margin:5px 0; cursor:pointer;}
+.correct { color:green; font-weight:bold;}
+.wrong { color:red; font-weight:bold;}
+#scoreBox { font-size:20px; font-weight:bold; margin-top:20px; }
+button { padding:10px 20px; font-size:16px; cursor:pointer; }
+</style>
+</head>
+
+<body>
+
+<h2>MCQ Quiz</h2>
+
+<div id="quiz"></div>
+
+<button onclick="showScore()">Submit Quiz</button>
+
+<div id="scoreBox"></div>
+
+<script>
+
+let score = 0;
+let attempted = new Set();
+
+const questions = [
+
+{q:`1. Prime Minister (PM) Narendra Modi visited Uttar Pradesh and Uttarakhand on April 14, 2026, where he inaugurated a major infrastructure project. The Delhi–Dehradun Economic Corridor, spanning approximately 213 km, has been developed with what primary objective?`,
+options:["A. Enhancing freight connectivity between industrial corridors","B. Reducing travel time between Delhi and Dehradun through a six-lane expressway","C. Promoting cross-border trade with Nepal","D. Expanding rural road connectivity under PMGSY"],answer:1},
+
+{q:`2. The Delhi–Dehradun Economic Corridor, inaugurated by PM Narendra Modi, was constructed at an approximate cost of ₹12,000 crore. Which of the following best describes its structural configuration?`,
+options:["A. Four-lane semi-access controlled highway","B. Six-lane fully access-controlled economic corridor","C. Eight-lane greenfield industrial corridor","D. Two-lane hill connectivity route"],answer:1},
+
+{q:`3. The Ministry of Commerce and Industry (MoC&I), through the Department for Promotion of Industry and Internal Trade (DPIIT), notified the Startup India Fund of Funds 2.0 (FoF 2.0). What is the total corpus allocated under this initiative?`,
+options:["A. ₹5,000 crore","B. ₹7,500 crore","C. ₹10,000 crore","D. ₹12,000 crore"],answer:2},
+
+{q:`4. Startup India Fund of Funds 2.0 (FoF 2.0) is designed to strengthen India’s startup ecosystem, particularly in deep-tech and manufacturing. Which institution has been designated as the primary Implementation Agency (IA) for this scheme?`,
+options:["A. National Investment and Infrastructure Fund (NIIF)","B. Small Industries Development Bank of India (SIDBI)","C. Reserve Bank of India (RBI)","D. Industrial Development Bank of India (IDBI)"],answer:1},
+
+{q:`5. Under Startup India FoF 2.0, the selection of venture capital funds will be undertaken through a structured institutional mechanism. Which body is responsible for evaluating and selecting these venture capital investments?`,
+options:["A. Empowered Committee (EC)","B. Venture Capital Investment Committee (VCIC)","C. National Startup Advisory Council","D. Financial Stability and Development Council"],answer:1},
+
+{q:`6. The Empowered Committee (EC) overseeing the Startup India Fund of Funds 2.0 is chaired by which senior official?`,
+options:["A. Secretary, Ministry of Finance","B. CEO, NITI Aayog","C. Secretary, DPIIT (Amardeep Singh Bhatia)","D. Chairman, SEBI"],answer:2},
+
+{q:`7. The Startup India Fund of Funds 2.0 is planned to operate across which financial planning cycles of India?`,
+options:["A. 14th and 15th Finance Commission cycles","B. 15th and 16th Finance Commission cycles","C. 16th and 17th Finance Commission cycles","D. 17th and 18th Finance Commission cycles"],answer:2},
+
+{q:`8. On the occasion of World Quantum Day (April 14), Andhra Pradesh Chief Minister N. Chandrababu Naidu inaugurated India’s first open-access Amaravati Quantum Reference Facility (AQRF). What is a key technological feature of this facility?`,
+options:["A. Operation at ultra-high pressure environments","B. Functioning near absolute zero temperature (around −273°C)","C. Use of solar thermal quantum processors","D. Deployment of satellite-based quantum communication"],answer:1},
+
+{q:`9. The Amaravati Quantum Reference Facility (AQRF) consists of two major components: Amaravati 1S and Amaravati 1Q. Where is Amaravati 1S located?`,
+options:["A. Medha Towers, Gannavaram","B. IIT Tirupati Campus","C. SRM University, Neerukonda","D. Andhra University, Visakhapatnam"],answer:2},
+
+{q:`10. NITI Aayog released two reports titled “Ease of Doing Research & Development in India” and “Survey Report on Ease of Doing R&D in India.” These reports aim to improve India’s R&D ecosystem by focusing on key pillars. Which of the following is NOT one of those pillars?`,
+options:["A. Funding mechanisms","B. Governance structures","C. Defence procurement policies","D. Research translation"],answer:2},
+
+{q:`11. The two reports on improving India’s R&D ecosystem were released by Vice Chairman of NITI Aayog Suman Bery along with which Union Minister?`,
+options:["A. Piyush Goyal","B. Dharmendra Pradhan","C. Dr. Jitendra Singh","D. Ashwini Vaishnaw"],answer:2},
+
+{q:`12. The Department of Posts (DoP) signed an MoU with Pradhan Mantri Sangrahalaya (PMML) to preserve India’s democratic heritage. Which special philatelic exhibition was organized under this initiative?`,
+options:["A. Bharat Ek Khoj","B. Ek Bharat, Shreshtha Bharat: Celebrating India’s Unity and Democracy through Postage Stamps","C. Azadi ka Amrit Mahotsav Philately Series","D. Heritage India Through Stamps"],answer:1},
+
+{q:`13. As part of the MoU between DoP and PMML, picture postcards were released to mark multiple occasions. Which of the following was one of those occasions?`,
+options:["A. Republic Day celebrations","B. Independence Day anniversary","C. Birth anniversary of Dr. B. R. Ambedkar","D. Constitution Day"],answer:2},
+
+{q:`14. The Ministry of Labour & Employment (MoL&E) signed MoUs with Porter and Gigin Technologies to enhance employment opportunities via the National Career Service (NCS) portal. Porter aims to generate approximately how many job opportunities annually?`,
+options:["A. 2 lakh","B. 4 lakh","C. 6 lakh","D. 10 lakh"],answer:2},
+
+{q:`15. Gigin Technologies, as part of its agreement with the Ministry of Labour & Employment, focuses on gig economy employment. What is the key technological feature used by Gigin for job verification?`,
+options:["A. Blockchain-based identity verification","B. AI-powered ‘Verification Intelligence’","C. Cloud-based employment analytics","D. Biometric employment authentication"],answer:1},
+
+{q:`16. The Indian Army’s Trishakti Corps launched ‘Radio Sikkim Sundari’ (88.4 FM) in East Sikkim near the India–China border. Under which government programme has this initiative been implemented?`,
+options:["A. Digital India Programme","B. Vibrant Villages Programme (VVP)","C. Border Area Development Programme (BADP)","D. Smart Villages Mission"],answer:1},
+
+{q:`17. ‘Radio Sikkim Sundari’ is significant in the context of border connectivity. What distinguishes it from other radio initiatives in the region?`,
+options:["A. First satellite-based radio station in Sikkim","B. First private FM channel in border areas","C. First border village community radio station in Sikkim","D. First multilingual digital radio platform in Northeast India"],answer:2},
+
+{q:`18. The Indian Air Force (IAF) signed an agreement with GE Aerospace to establish an in-country depot facility for F404-IN20 engines. What is the primary objective of this facility?`,
+options:["A. Manufacturing new jet engines","B. Exporting engines to allied countries","C. Maintenance, repair, and overhaul (MRO) of aircraft engines","D. Developing indigenous engine prototypes"],answer:2},
+
+{q:`19. Under the agreement between IAF and GE Aerospace, which of the following correctly describes the operational responsibility of the depot facility?`,
+options:["A. GE Aerospace will own and operate the facility","B. IAF will own, operate, and maintain the facility with GE providing technical support","C. Joint ownership between IAF and GE Aerospace","D. Facility will be managed by HAL"],answer:1},
+
+{q:`20. GE Aerospace, under its agreement with the Indian Air Force, has committed to strengthening the supply chain for F404-IN20 engines. By when is the delivery of 20 engines expected?`,
+options:["A. June 2025","B. March 2026","C. December 2026","D. April 2027"],answer:2}
+
+{
+q: "21. The “India Digital Payments Report – Year 2025 in Review” released by Worldline SA highlighted the performance of Unified Payments Interface (UPI). Which of the following best describes the total number of transactions processed by UPI in 2025?",
+options: ["A. 172.2 billion with a 15% growth rate","B. 228.5 billion with a 33% year-on-year increase","C. 299.74 billion with a 9% decline","D. 143.82 billion with a 34% increase"],
+answer: 1
+},
+{
+q: "22. According to the Worldline report on India’s digital payments ecosystem, what was the total transaction value processed through UPI in 2025?",
+options: ["A. ₹172.2 trillion","B. ₹228.5 trillion","C. ₹299.74 trillion","D. ₹143.82 trillion"],
+answer: 2
+},
+{
+q: "23. The growth of Person-to-Merchant (P2M) transactions under UPI was a key highlight of the Worldline report. Which of the following correctly represents this trend?",
+options: ["A. Declined by 9% to 143.82 billion","B. Increased by 34% to 143.82 billion","C. Increased by 15% to 731.38 million","D. Remained constant at 172.2 billion"],
+answer: 1
+},
+{
+q: "24. Expansion of merchant infrastructure under UPI was reflected in the growth of QR codes. What was the approximate number of UPI QR codes reported in 2025?",
+options: ["A. 299.74 million","B. 731.38 million","C. 143.82 million","D. 172.2 million"],
+answer: 1
+},
+{
+q: "25. The Worldline report also pointed out a change in the Average Ticket Size (ATS) of UPI transactions. Which statement correctly reflects this trend?",
+options: ["A. ATS increased by 15%","B. ATS decreased by 9%","C. ATS remained unchanged","D. ATS doubled compared to 2024"],
+answer: 1
+},
+{
+q: "26. Visa, in collaboration with HDFC Bank Limited, launched a themed credit card linked to a global sporting event. What is the name of this card?",
+options: ["A. FIFA Platinum Rewards Card","B. World Cup Elite Card","C. FIFA World Cup 2026 Pixel Credit Card","D. Global Sports Cashback Card"],
+answer: 2
+},
+{
+q: "27. The FIFA World Cup 2026 Pixel Credit Card introduced by Visa and HDFC Bank is associated with which campaign?",
+options: ["A. Play & Earn","B. Spend & Win","C. Swipe & Save","D. Score & Redeem"],
+answer: 1
+},
+{
+q: "28. The FIFA World Cup 2026 Pixel Credit Card is made available through which digital platform of HDFC Bank?",
+options: ["A. Paytm Wallet","B. BHIM App","C. PayZapp Application","D. Google Pay"],
+answer: 2
+},
+{
+q: "29. The Parliament of Iraq elected Nizar Mohammed Saeed Amedi as the new President. Which of the following statements correctly describes this development?",
+options: ["A. He became the 10th President since 1990","B. He succeeded Saddam Hussein","C. He became the 9th President and 6th Head of State since 2003","D. He replaced the Prime Minister"],
+answer: 2
+},
+{
+q: "30. Nizar Mohammed Saeed Amedi succeeded which of the following as the President of Iraq?",
+options: ["A. Barham Salih","B. Abdul Latif Rashid","C. Mustafa Al-Kadhimi","D. Haider al-Abadi"],
+answer: 1
+},
+{
+q: "31. A new species of bent-toed gecko named ‘Cyrtodactylus raimonaensis’ was discovered in India. Where exactly was this species found?",
+options: ["A. Kaziranga National Park","B. Raimona National Park region in Assam","C. Silent Valley National Park","D. Sundarbans Biosphere Reserve"],
+answer: 1
+},
+{
+q: "32. The newly discovered gecko species ‘Cyrtodactylus raimonaensis’ belongs to which genus?",
+options: ["A. Hemidactylus","B. Geckoella","C. Cyrtodactylus","D. Calodactylodes"],
+answer: 2
+},
+{
+q: "33. The discovery of ‘Cyrtodactylus raimonaensis’ was documented in which scientific publication?",
+options: ["A. Nature","B. Science","C. Zootaxa","D. Current Science"],
+answer: 2
+},
+{
+q: "34. The 43rd edition of the Badminton Asia Championships 2026 was held in Ningbo, China. Which country topped the medal tally?",
+options: ["A. China","B. Japan","C. South Korea","D. Thailand"],
+answer: 2
+},
+{
+q: "35. In the Badminton Asia Championships 2026, India’s Ayush Shetty achieved a historic milestone. Which of the following correctly describes his achievement?",
+options: ["A. Won gold in men’s doubles","B. Became first Indian to win gold in 30 years","C. Secured silver in men’s singles and reached final after 61 years","D. Won bronze in mixed doubles"],
+answer: 2
+},
+{
+q: "36. The International Day of Human Space Flight is observed annually on April 12. What is its primary significance?",
+options: ["A. Marks first satellite launch","B. Celebrates moon landing","C. Commemorates first human spaceflight by Yuri Gagarin","D. Honors International Space Station"],
+answer: 2
+},
+{
+q: "37. The International Day for Street Children (IDSC), observed on April 12, was first launched by which organization?",
+options: ["A. UNICEF","B. UNESCO","C. Consortium for Street Children (CSC)","D. Save the Children"],
+answer: 2
+},
+{
+q: "38. The theme for International Day for Street Children 2026 is:",
+options: ["A. Every Child Matters","B. Protect, not Punish","C. Street to School","D. End Child Poverty"],
+answer: 1
+},
+{
+q: "39. Vietnam’s Vingroup signed an MoU with the Government of Maharashtra involving multi-sector investments. What is the total proposed investment amount?",
+options: ["A. USD 5 billion","B. USD 6.5 billion","C. USD 7.5 billion","D. USD 10 billion"],
+answer: 1
+},
+{
+q: "40. Under the MoU between Vingroup and the Government of Maharashtra, which sector received an allocation of USD 1.5 billion?",
+options: ["A. Smart city development","B. Renewable energy","C. Electric mobility (Green and Smart Mobility)","D. Agricultural infrastructure"],
+answer: 2
+}
+];
+
+function loadQuiz(){
+const quizDiv = document.getElementById("quiz");
+
+questions.forEach((item, index)=>{
+let qDiv = document.createElement("div");
+qDiv.className = "question";
+
+let html = `<p>${item.q}</p>`;
+
+item.options.forEach((opt, i)=>{
+html += `<label class="option">
+<input type="radio" name="q${index}" onclick="checkAnswer(${index},${i})"> ${opt}
+</label>`;
+});
+
+html += `<p id="result${index}"></p>`;
+qDiv.innerHTML = html;
+quizDiv.appendChild(qDiv);
+});
+}
+
+function checkAnswer(qIndex, optIndex){
+if(attempted.has(qIndex)) return;
+
+attempted.add(qIndex);
+
+let result = document.getElementById(`result${qIndex}`);
+if(optIndex === questions[qIndex].answer){
+score++;
+result.innerHTML = `<span class="correct">Correct ✔</span>`;
+}else{
+result.innerHTML = `<span class="wrong">Wrong ❌ Correct Answer: ${questions[qIndex].options[questions[qIndex].answer]}</span>`;
+}
+}
+
+function showScore(){
+document.getElementById("scoreBox").innerHTML =
+`Your Score: ${score} / ${questions.length}`;
+}
+
+loadQuiz();
+
+</script>
+
+</body>
+</html>
